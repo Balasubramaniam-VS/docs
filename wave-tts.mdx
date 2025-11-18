@@ -1,0 +1,150 @@
+---
+title: "Waves - TTS"
+description: "Description of your new file."
+---
+
+# Text-to-Speech Synthesis (TTS)
+
+Convert text into natural, high-quality audio using a single synchronous API call. This endpoint is ideal for short-form content, immediate audio feedback, and integrations with chatbots or voice assistants where low latency is key.
+
+---
+
+## ⚡ Quick Start: Synthesize Speech
+
+Use the Text-to-Speech endpoint to send your text and receive synthesized audio directly in the response body.
+
+### Endpoint & Method
+
+| Component | Detail                                   |
+
+|----------|-------------------------------------------|
+
+| Endpoint | `https://api.waves.com/api/v1/lightning` |
+
+| Method   | `POST`                                    |
+
+---
+
+## Required Headers
+
+Authentication is managed using your API key in the `Authorization` header.
+
+| Header       | Value                | Description                               |
+
+|-------------|----------------------|-------------------------------------------|
+
+| Authorization | `Bearer YOUR_API_KEY` | Your unique Waves API key.                |
+
+| Content-Type  | `application/json`    | Specifies the JSON format of the request. |
+
+---
+
+## 1. Sample Request (curl)
+
+Send a `POST` request with your text and desired `voice_id`. The example below uses the `--output` flag to save the resulting audio data directly to a `.wav` file.
+
+\`\`\`bash
+
+curl -X POST "https://api.waves.com/api/v1/lightning" \\
+
+  -H "Authorization: Bearer YOUR_API_KEY" \\
+
+  -H "Content-Type: application/json" \\
+
+  --output "welcome_speech.wav" \\
+
+  -d '{
+
+    "text": "Hello developer! This is the first API call to the Waves Text-to-Speech service.",
+
+    "voice_id": "emily",
+
+    "sample_rate": 24000,
+
+    "output_format": "wav"
+
+  }'
+
+# Text-to-Speech (TTS)
+
+Convert text into natural-sounding speech using Waves' high-quality TTS API. This quickstart shows how to make your first TTS request using a single endpoint.
+
+## Endpoint
+
+**POST** `https://api.waves.com/api/v1/lightning`
+
+## Required Headers
+
+```
+Authorization: Bearer YOUR_API_KEY
+Content-Type: application/json
+```
+
+## Sample Request (curl)
+
+```
+curl -X POST "https://api.waves.com/api/v1/lightning" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "text": "Hello from Waves Text to Speech!",
+    "voice_id": "emily",
+    "sample_rate": 24000,
+    "speed": 1.0,
+    "language": "en",
+    "output_format": "wav"
+  }' --output speech.wav
+```
+
+## Sample Request (Python)
+
+```
+import requests
+
+url = "https://api.waves.com/api/v1/lightning"
+headers = {
+    "Authorization": "Bearer YOUR_API_KEY",
+    "Content-Type": "application/json"
+}
+
+payload = {
+    "text": "Hello from Waves Text to Speech!",
+    "voice_id": "emily",
+    "sample_rate": 24000,
+    "speed": 1.0,
+    "language": "en",
+    "output_format": "wav"
+}
+
+res = requests.post(url, headers=headers, json=payload)
+with open("speech.wav", "wb") as f:
+    f.write(res.content)
+```
+
+## Sample Response (JSON metadata)
+
+```
+{
+  "duration_ms": 1420,
+  "model": "lightning",
+  "voice_id": "emily",
+  "sample_rate": 24000,
+  "output_format": "wav"
+}
+```
+
+_(Note: Audio bytes are returned directly as the response body.)_
+
+---
+
+## Parameters (Most Common)
+
+| Field           | Description                          |
+| :-------------- | :----------------------------------- |
+| `text`          | Text to synthesize                   |
+| `voice_id`      | Voice to use (default: `"emily"`)    |
+| `model`         | `"lightning"` or `"lightning-large"` |
+| `sample_rate`   | Audio sample rate (default: `24000`) |
+| `speed`         | Speech speed (0.5–2.0)               |
+| `language`      | Language code (default: `"en"`)      |
+| `output_format` | `wav`, `mp3`, `pcm`, `mulaw`         |
