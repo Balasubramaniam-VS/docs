@@ -15,13 +15,10 @@ Use the Text-to-Speech endpoint to send your text and receive synthesized audio 
 
 ### Endpoint & Method
 
-| Component | Detail                                   |
-
-|----------|-------------------------------------------|
-
+| Component | Detail |
+|-----------|--------|
 | Endpoint | `https://api.waves.com/api/v1/lightning` |
-
-| Method   | `POST`                                    |
+| Method   | `POST` |
 
 ---
 
@@ -29,12 +26,9 @@ Use the Text-to-Speech endpoint to send your text and receive synthesized audio 
 
 Authentication is managed using your API key in the `Authorization` header.
 
-| Header       | Value                | Description                               |
-
-|-------------|----------------------|-------------------------------------------|
-
-| Authorization | `Bearer YOUR_API_KEY` | Your unique Waves API key.                |
-
+| Header | Value | Description |
+|--------|-------|-------------|
+| Authorization | `Bearer YOUR_API_KEY` | Your unique Waves API key. |
 | Content-Type  | `application/json`    | Specifies the JSON format of the request. |
 
 ---
@@ -43,27 +37,18 @@ Authentication is managed using your API key in the `Authorization` header.
 
 Send a `POST` request with your text and desired `voice_id`. The example below uses the `--output` flag to save the resulting audio data directly to a `.wav` file.
 
-\`\`\`bash
-
-curl -X POST "https://api.waves.com/api/v1/lightning" \\
-
-  -H "Authorization: Bearer YOUR_API_KEY" \\
-
-  -H "Content-Type: application/json" \\
-
-  --output "welcome_speech.wav" \\
-
+```bash
+curl -X POST "https://api.waves.com/api/v1/lightning" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  --output "welcome_speech.wav" \
   -d '{
-
     "text": "Hello developer! This is the first API call to the Waves Text-to-Speech service.",
-
     "voice_id": "emily",
-
     "sample_rate": 24000,
-
     "output_format": "wav"
-
   }'
+```
 
 # Text-to-Speech (TTS)
 
@@ -98,7 +83,7 @@ curl -X POST "https://api.waves.com/api/v1/lightning" \
 
 ## Sample Request (Python)
 
-```
+```python
 import requests
 
 url = "https://api.waves.com/api/v1/lightning"
@@ -123,7 +108,7 @@ with open("speech.wav", "wb") as f:
 
 ## Sample Response (JSON metadata)
 
-```
+```json
 {
   "duration_ms": 1420,
   "model": "lightning",
